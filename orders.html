@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders — FarmMarket</title>
+  <meta name="description" content="View your order history." />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/orders.css" />
+</head>
+<body>
+
+  <main>
+    <div class="page-banner">
+      <div class="container">
+        <h1>My Orders</h1>
+        <p>A history of everything you've ordered.</p>
+      </div>
+    </div>
+
+    <div class="container" style="padding-top:var(--space-8);padding-bottom:var(--space-16);">
+      <div id="orders-list" aria-live="polite">
+        <!-- Skeleton rows -->
+        <div class="skeleton" style="height:96px;border-radius:var(--radius-lg);margin-bottom:var(--space-4);"></div>
+        <div class="skeleton" style="height:96px;border-radius:var(--radius-lg);margin-bottom:var(--space-4);"></div>
+        <div class="skeleton" style="height:96px;border-radius:var(--radius-lg);"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/orders.js"></script>
+  <script>Auth.requireBuyer();</script>
+</body>
+</html>

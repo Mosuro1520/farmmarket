@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Details — FarmMarket</title>
+  <meta name="description" content="View the details of a single order." />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/order-details.css" />
+</head>
+<body>
+
+  <main>
+    <div class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">›</span>
+          <a href="orders.html">My Orders</a>
+          <span aria-hidden="true">›</span>
+          <span id="od-breadcrumb" aria-current="page">Order</span>
+        </nav>
+        <h1 id="od-title" style="margin-top:var(--space-3);">Order Details</h1>
+      </div>
+    </div>
+
+    <div class="container od-layout">
+      <!-- ── Order detail panel ──────────────────────────── -->
+      <div class="od-main" id="od-main">
+        <div class="skeleton" style="height:200px;border-radius:var(--radius-lg);margin-bottom:var(--space-4);"></div>
+        <div class="skeleton" style="height:120px;border-radius:var(--radius-lg);"></div>
+      </div>
+
+      <!-- ── Raw JSON view ───────────────────────────────── -->
+      <aside class="od-raw-col">
+        <div class="od-raw-card">
+          <div class="od-raw-header">
+            <span class="stamp stamp-brown">Raw JSON</span>
+            <button id="copy-json-btn" class="btn btn-ghost btn-sm" aria-label="Copy JSON to clipboard">Copy</button>
+          </div>
+          <pre id="od-raw-json" class="od-raw-pre"><code>Loading…</code></pre>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/order-details.js"></script>
+  <script>Auth.requireBuyer();</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Products — FarmMarket</title>
+  <meta name="description" content="Browse all fresh farm produce. Filter by category, search by name, sort by price or rating." />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/products.css" />
+</head>
+<body>
+
+  <main>
+    <!-- ── Page banner ──────────────────────────────────── -->
+    <div class="page-banner">
+      <div class="container">
+        <h1>All Products</h1>
+        <p>Fresh, seasonal produce from our farming partners.</p>
+      </div>
+    </div>
+
+    <div class="container products-layout">
+      <!-- ── Sidebar filters ───────────────────────────── -->
+      <aside class="filters-sidebar" aria-label="Product filters">
+        <div class="filters-card">
+          <div class="filters-header">
+            <h2 class="filters-title">Filters</h2>
+            <button id="clear-filters-btn" class="btn btn-ghost btn-sm">Clear all</button>
+          </div>
+
+          <!-- Search -->
+          <div class="filter-group">
+            <label for="search-input" class="form-label">Search</label>
+            <input
+              id="search-input"
+              type="search"
+              class="form-control"
+              placeholder="Search produce…"
+              aria-label="Search products"
+            />
+          </div>
+
+          <!-- Category -->
+          <div class="filter-group">
+            <p class="form-label" id="category-filter-label">Category</p>
+            <div class="filter-checks" id="category-filters" role="group" aria-labelledby="category-filter-label">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+
+          <!-- Price range -->
+          <div class="filter-group">
+            <label class="form-label" id="price-label">Max price: <span id="price-display" class="font-mono">$20</span></label>
+            <input
+              id="price-range"
+              type="range"
+              min="0" max="20" step="0.5" value="20"
+              class="price-slider"
+              aria-labelledby="price-label"
+              aria-valuemin="0" aria-valuemax="20"
+            />
+            <div class="price-range-labels">
+              <span class="font-mono text-xs">$0</span>
+              <span class="font-mono text-xs">$20</span>
+            </div>
+          </div>
+
+          <!-- Sort -->
+          <div class="filter-group">
+            <label for="sort-select" class="form-label">Sort by</label>
+            <select id="sort-select" class="form-control" aria-label="Sort products">
+              <option value="name-asc">Name: A → Z</option>
+              <option value="name-desc">Name: Z → A</option>
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+              <option value="rating-desc" selected>Rating: Best first</option>
+              <option value="harvested-desc">Newest harvest</option>
+            </select>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ── Product area ──────────────────────────────── -->
+      <section class="products-main" aria-label="Product listing">
+        <div class="products-toolbar">
+          <p class="products-count" id="products-count" aria-live="polite"></p>
+          <div class="toolbar-right">
+            <button id="mobile-filter-btn" class="btn btn-ghost btn-sm filters-toggle" aria-expanded="false" aria-controls="mobile-filter-panel">
+              <i class="fa-solid fa-sliders" aria-hidden="true"></i> Filters
+            </button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+          <!-- Skeletons shown until data loads -->
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Mobile filter drawer -->
+    <div id="mobile-filter-panel" class="mobile-filter-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Filters">
+      <div class="mobile-filter-drawer">
+        <div class="mobile-filter-header">
+          <h2>Filters</h2>
+          <button id="close-mobile-filters" class="btn btn-ghost btn-sm" aria-label="Close filters"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <div id="mobile-filter-content"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

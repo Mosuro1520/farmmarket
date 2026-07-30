@@ -1,0 +1,304 @@
+/* home.css — layout for index.html only */
+
+/* ── Section padding helper ───────────────────────────── */
+.section-pad { padding: var(--space-16) 0; }
+
+.section-hd {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: var(--space-8);
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+/* ── Hero ─────────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(135deg, var(--color-header) 0%, #2d5241 100%);
+  color: var(--color-header-text);
+  padding: var(--space-20) 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 80% 50%, rgba(227,169,59,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-12);
+  position: relative;
+}
+
+.hero__eyebrow { margin-bottom: var(--space-4); }
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 700;
+  color: var(--color-header-text);
+  line-height: 1.1;
+  margin-bottom: var(--space-5);
+}
+
+.hero__title em {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.hero__sub {
+  color: rgba(245, 240, 232, 0.82);
+  font-size: var(--text-lg);
+  line-height: 1.7;
+  max-width: 440px;
+  margin-bottom: var(--space-8);
+}
+
+.hero__actions {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.hero__actions .btn-ghost {
+  border-color: rgba(245, 240, 232, 0.5);
+  color: var(--color-header-text);
+}
+.hero__actions .btn-ghost:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: var(--color-header-text);
+}
+
+.hero__visual { display: flex; justify-content: center; }
+
+.hero__img-stack { position: relative; display: inline-block; }
+
+.hero__img--main {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero__img-badge {
+  position: absolute;
+  bottom: -var(--space-4);
+  left: -var(--space-6);
+  bottom: -16px;
+  left: -24px;
+  background: var(--color-surface);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+/* ── Stats strip ──────────────────────────────────────── */
+.stats-strip {
+  background: var(--color-surface);
+  border-bottom: 2px dashed var(--color-border);
+  padding: var(--space-6) 0;
+}
+
+.stats-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.stat-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--color-header);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 40px;
+  background: var(--color-border);
+}
+
+/* ── Harvest Board (chalkboard) ───────────────────────── */
+.harvest-board {
+  padding: var(--space-12) 0;
+  background: var(--color-bg);
+}
+
+.harvest-board__inner {
+  background: #1a2e1f;
+  border-radius: var(--radius-xl);
+  padding: var(--space-8) var(--space-10);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg), inset 0 0 80px rgba(0,0,0,0.2);
+}
+
+.harvest-board__inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      rgba(255,255,255,0.025) 28px,
+      rgba(255,255,255,0.025) 30px
+    );
+  pointer-events: none;
+}
+
+.harvest-board__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  position: relative;
+}
+
+.harvest-board__chalk-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: rgba(245, 240, 232, 0.92);
+  letter-spacing: 0.01em;
+}
+
+.harvest-board__items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-4);
+  position: relative;
+}
+
+.harvest-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: rgba(255,255,255,0.07);
+  border: 1px dashed rgba(255,255,255,0.15);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.harvest-item:hover { background: rgba(255,255,255,0.12); }
+
+.harvest-item__icon { font-size: 1.5rem; flex-shrink: 0; }
+
+.harvest-item__info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.harvest-item__name {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  color: rgba(245, 240, 232, 0.92);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.harvest-item__price {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-accent);
+}
+
+/* ── Category pills ───────────────────────────────────── */
+.category-pills {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s, color 0.15s, transform 0.15s;
+  white-space: nowrap;
+}
+
+.category-pill:hover {
+  border-color: var(--color-header);
+  background: var(--color-header);
+  color: var(--color-header-text);
+  transform: translateY(-2px);
+}
+
+.category-pill__icon { font-size: 1.2rem; }
+
+/* ── Farmer Banner ────────────────────────────────────── */
+.farmer-banner {
+  background: var(--color-header);
+  padding: var(--space-16) 0;
+}
+
+.farmer-banner__content {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.farmer-banner__content h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  color: var(--color-header-text);
+  line-height: 1.2;
+}
+
+.farmer-banner__content p {
+  color: rgba(245, 240, 232, 0.78);
+  font-size: var(--text-lg);
+  line-height: 1.7;
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero .container { grid-template-columns: 1fr; }
+  .hero__visual { display: none; }
+  .hero { padding: var(--space-12) 0; }
+  .harvest-board__inner { padding: var(--space-6); }
+}
+
+@media (max-width: 640px) {
+  .section-pad { padding: var(--space-10) 0; }
+  .stats-grid  { gap: var(--space-5); }
+  .stat-divider { display: none; }
+  .harvest-board__chalk-title { font-size: var(--text-xl); }
+}

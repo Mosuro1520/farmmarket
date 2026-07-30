@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product — FarmMarket</title>
+  <meta name="description" content="Product details page." />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/product-details.css" />
+</head>
+<body>
+
+  <main>
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb pd-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="products.html">Products</a>
+        <span aria-hidden="true">›</span>
+        <span id="breadcrumb-name" aria-current="page">Loading…</span>
+      </nav>
+
+      <!-- Product detail card -->
+      <div id="product-detail" class="pd-layout">
+        <!-- Skeleton while loading -->
+        <div class="pd-image-wrap skeleton" style="aspect-ratio:1;border-radius:var(--radius-xl);"></div>
+        <div class="pd-info" style="display:flex;flex-direction:column;gap:var(--space-4);">
+          <div class="skeleton" style="height:36px;width:70%;border-radius:8px;"></div>
+          <div class="skeleton" style="height:20px;width:40%;border-radius:8px;"></div>
+          <div class="skeleton" style="height:80px;border-radius:8px;"></div>
+          <div class="skeleton" style="height:48px;border-radius:8px;"></div>
+        </div>
+      </div>
+
+      <!-- Related products -->
+      <section class="pd-related" aria-label="More from this category">
+        <h2 class="section-title" id="related-title">More like this</h2>
+        <div class="product-grid" id="related-grid">
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/product-details.js"></script>
+</body>
+</html>

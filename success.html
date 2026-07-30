@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed — FarmMarket</title>
+  <meta name="description" content="Your order has been placed successfully." />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/success.css" />
+</head>
+<body>
+
+  <main>
+    <div class="container success-container">
+      <!-- ── Confirmation card ─────────────────────────── -->
+      <div class="success-card" id="success-card">
+        <div class="success-icon" aria-hidden="true">🌱</div>
+
+        <div class="success-stamp-row">
+          <span class="stamp stamp-green stamp-rotate">Order Confirmed</span>
+        </div>
+
+        <h1 class="success-title">Thank you!</h1>
+        <p class="success-sub">Your order has been placed with the farmers.</p>
+
+        <div class="success-order-id" id="success-order-id">
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- Order summary receipt -->
+        <div class="success-receipt" id="success-receipt">
+          <!-- Injected by JS -->
+        </div>
+
+        <div class="success-actions">
+          <a href="orders.html" class="btn btn-primary btn-lg">View My Orders</a>
+          <a href="products.html" class="btn btn-ghost btn-lg">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/success.js"></script>
+  <script>Auth.requireBuyer();</script>
+</body>
+</html>

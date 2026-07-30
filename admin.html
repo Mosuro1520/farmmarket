@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — FarmMarket</title>
+  <meta name="description" content="FarmMarket admin dashboard — manage products, orders, and view analytics." />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+<!-- ── Sidebar ──────────────────────────────────────────── -->
+<aside class="adm-sidebar" id="adm-sidebar" aria-label="Admin navigation">
+  <div class="adm-brand">
+    <span class="adm-brand__icon" aria-hidden="true">🌱</span>
+    <div class="adm-brand__text">
+      <span class="adm-brand__name">FarmMarket</span>
+      <span class="adm-brand__sub">Admin Panel</span>
+    </div>
+  </div>
+
+  <nav class="adm-nav" aria-label="Dashboard sections">
+    <p class="adm-nav__section">Overview</p>
+    <button class="adm-nav__link active" data-section="overview" aria-current="page">
+      <span class="adm-nav__icon" aria-hidden="true">📊</span> Dashboard
+    </button>
+
+    <p class="adm-nav__section">Catalogue</p>
+    <button class="adm-nav__link" data-section="products">
+      <span class="adm-nav__icon" aria-hidden="true">🥦</span> Products
+    </button>
+    <button class="adm-nav__link" data-section="categories">
+      <span class="adm-nav__icon" aria-hidden="true">🏷️</span> Categories
+    </button>
+
+    <p class="adm-nav__section">Sales</p>
+    <button class="adm-nav__link" data-section="orders">
+      <span class="adm-nav__icon" aria-hidden="true">📦</span> Orders
+    </button>
+    <button class="adm-nav__link" data-section="analytics">
+      <span class="adm-nav__icon" aria-hidden="true">📈</span> Analytics
+    </button>
+
+    <p class="adm-nav__section">Users</p>
+    <button class="adm-nav__link" data-section="users">
+      <span class="adm-nav__icon" aria-hidden="true">👥</span> Customers
+    </button>
+  </nav>
+
+  <div class="adm-sidebar-footer">
+    <div class="avatar" aria-hidden="true">👤</div>
+    <div class="info">
+      <span class="name">Admin</span>
+      <span class="role">Super Admin</span>
+    </div>
+    <button id="adm-logout-btn" class="adm-sidebar-logout" title="Sign out" aria-label="Sign out">
+      ⏏
+    </button>
+  </div>
+</aside>
+
+<!-- Mobile overlay -->
+<div class="adm-overlay" id="adm-overlay" aria-hidden="true"></div>
+
+<!-- ── Main wrapper ──────────────────────────────────────── -->
+<div class="adm-main-wrap">
+
+  <!-- Top bar -->
+  <header class="adm-topbar">
+    <div class="adm-topbar__left">
+      <button class="adm-menu-btn" id="adm-menu-btn" aria-label="Toggle sidebar" aria-expanded="false">☰</button>
+      <h1 class="adm-page-title" id="adm-page-title">Dashboard</h1>
+    </div>
+    <div class="adm-topbar__right">
+      <div class="adm-api-status">
+        <div class="adm-api-dot" id="adm-api-dot" title="API status"></div>
+        <span id="adm-api-label">Checking…</span>
+      </div>
+      <button id="adm-refresh-btn" class="adm-store-link" title="Refresh all data from API" aria-label="Refresh data">
+        🔄 Refresh
+      </button>
+      <a href="index.html" class="adm-store-link" target="_blank" rel="noopener">
+        🔗 View Store
+      </a>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="adm-content" id="adm-content">
+
+    <!-- ════════════════════════════════════════════════════ -->
+    <!-- OVERVIEW SECTION                                     -->
+    <!-- ════════════════════════════════════════════════════ -->
+    <section id="section-overview" class="adm-section adm-active" aria-label="Dashboard overview">
+
+      <div id="overview-api-warn" class="adm-alert adm-alert-warning" style="display:none;">
+        <span>⚠️</span>
+        <span>API server not reachable. Run <code>npm run api</code> in your terminal, then refresh.</span>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="adm-stats-grid" id="overview-stats">
+        <div class="adm-stat-card c-green adm-skeleton" style="height:110px;"></div>
+        <div class="adm-stat-card c-red   adm-skeleton" style="height:110px;"></div>
+        <div class="adm-stat-card c-gold  adm-skeleton" style="height:110px;"></div>
+        <div class="adm-stat-card c-blue  adm-skeleton" style="height:110px;"></div>
+        <div class="adm-stat-card c-purple adm-skeleton" style="height:110px;"></div>
+      </div>
+
+      <!-- Charts -->
+      <div class="adm-charts-grid">
+        <!-- Revenue / category bar chart -->
+        <div class="adm-card">
+          <div class="adm-card-header">
+            <span class="adm-card-title">Revenue by Category</span>
+          </div>
+          <div class="adm-card-body">
+            <div id="cat-bar-chart" class="adm-bar-chart">
+              <!-- rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Order status donut -->
+        <div class="adm-card">
+          <div class="adm-card-header">
+            <span class="adm-card-title">Order Status</span>
+          </div>
+          <div class="adm-card-body">
+            <div class="adm-donut-wrap">
+              <div class="adm-donut" id="status-donut">
+                <svg viewBox="0 0 100 100" width="140" height="140">
+                  <circle id="donut-bg" cx="50" cy="50" r="39" stroke="#eeece6" />
+                  <circle id="donut-seg-pending"   cx="50" cy="50" r="39" stroke="#E3A93B" stroke-dasharray="0 245" stroke-dashoffset="0"/>
+                  <circle id="donut-seg-confirmed" cx="50" cy="50" r="39" stroke="#2e7d46" stroke-dasharray="0 245" stroke-dashoffset="0"/>
+                  <circle id="donut-seg-delivered" cx="50" cy="50" r="39" stroke="#3b7ecf" stroke-dasharray="0 245" stroke-dashoffset="0"/>
+                  <circle id="donut-seg-cancelled" cx="50" cy="50" r="39" stroke="#C43E2E" stroke-dasharray="0 245" stroke-dashoffset="0"/>
+                </svg>
+                <div class="adm-donut-center">
+                  <span class="val" id="donut-total">—</span>
+                  <span class="lbl">Orders</span>
+                </div>
+              </div>
+              <div class="adm-donut-legend" id="donut-legend">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent data panels -->
+      <div class="adm-overview-grid">
+        <!-- Recent orders -->
+        <div class="adm-card">
+          <div class="adm-card-header">
+            <span class="adm-card-title">Recent Orders</span>
+            <button class="adm-btn adm-btn-ghost adm-btn-sm" data-section="orders" onclick="AdminNav.go('orders')">View all</button>
+          </div>
+          <div class="adm-table-wrap">
+            <table class="adm-table" aria-label="Recent orders">
+              <thead><tr>
+                <th>Order</th><th>Customer</th><th>Total</th><th>Status</th>
+              </tr></thead>
+              <tbody id="recent-orders-body">
+                <tr><td colspan="4"><div class="adm-skeleton" style="height:32px;margin:.5rem 0;"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Low stock -->
+        <div class="adm-card">
+          <div class="adm-card-header">
+            <span class="adm-card-title">Low Stock Alert</span>
+            <button class="adm-btn adm-btn-ghost adm-btn-sm" onclick="AdminNav.go('products')">Manage</button>
+          </div>
+          <div id="low-stock-list" class="adm-activity-list" style="padding:.75rem 1.25rem;">
+            <div class="adm-skeleton" style="height:28px;margin:.4rem 0;"></div>
+            <div class="adm-skeleton" style="height:28px;margin:.4rem 0;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════ -->
+    <!-- PRODUCTS SECTION                                     -->
+    <!-- ════════════════════════════════════════════════════ -->
+    <section id="section-products" class="adm-section" aria-label="Products management">
+      <div class="adm-section-hd">
+        <h2 class="adm-section-title">Products</h2>
+        <button class="adm-btn adm-btn-primary" id="add-product-btn">＋ Add Product</button>
+      </div>
+
+      <div class="adm-toolbar">
+        <div class="adm-search" role="search">
+          <span class="adm-search__icon" aria-hidden="true">🔍</span>
+          <input type="search" id="prod-search" placeholder="Search products…" aria-label="Search products" />
+        </div>
+        <select class="adm-filter-select" id="prod-cat-filter" aria-label="Filter by category">
+          <option value="">All Categories</option>
+        </select>
+        <select class="adm-filter-select" id="prod-stock-filter" aria-label="Filter by stock">
+          <option value="">All Stock</option>
+          <option value="low">Low (&lt;15)</option>
+          <option value="out">Out of stock</option>
+        </select>
+      </div>
+
+      <div class="adm-card">
+        <div class="adm-table-wrap">
+          <table class="adm-table" aria-label="Products table">
+            <thead><tr>
+              <th>Product</th>
+              <th class="sortable" data-sort="category">Category <span class="sort-icon">↕</span></th>
+              <th class="sortable" data-sort="price">Price <span class="sort-icon">↕</span></th>
+              <th class="sortable" data-sort="stock">Stock <span class="sort-icon">↕</span></th>
+              <th class="sortable" data-sort="rating">Rating <span class="sort-icon">↕</span></th>
+              <th>Farmer</th>
+              <th>Actions</th>
+            </tr></thead>
+            <tbody id="products-table-body">
+              <tr><td colspan="7" style="padding:2rem;"><div class="adm-skeleton" style="height:300px;border-radius:8px;"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="adm-pagination" id="prod-pagination"></div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════ -->
+    <!-- CATEGORIES SECTION                                   -->
+    <!-- ════════════════════════════════════════════════════ -->
+    <section id="section-categories" class="adm-section" aria-label="Categories">
+      <div class="adm-section-hd">
+        <h2 class="adm-section-title">Categories</h2>
+      </div>
+      <div class="adm-card">
+        <div class="adm-table-wrap">
+          <table class="adm-table" aria-label="Categories table">
+            <thead><tr>
+              <th>Icon</th><th>Category ID</th><th>Name</th><th>Products</th>
+            </tr></thead>
+            <tbody id="categories-table-body">
+              <tr><td colspan="4"><div class="adm-skeleton" style="height:160px;border-radius:8px;margin:.5rem 0;"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════ -->
+    <!-- ORDERS SECTION                                       -->
+    <!-- ════════════════════════════════════════════════════ -->
+    <section id="section-orders" class="adm-section" aria-label="Orders management">
+      <div class="adm-section-hd">
+        <h2 class="adm-section-title">Orders</h2>
+      </div>
+
+      <div class="adm-toolbar">
+        <div class="adm-search" role="search">
+          <span class="adm-search__icon" aria-hidden="true">🔍</span>
+          <input type="search" id="order-search" placeholder="Search by customer or ID…" aria-label="Search orders" />
+        </div>
+        <select class="adm-filter-select" id="order-status-filter" aria-label="Filter by status">
+          <option value="">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="delivered">Delivered</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+
+      <div class="adm-card">
+        <div class="adm-table-wrap">
+          <table class="adm-table" aria-label="Orders table">
+            <thead><tr>
+              <th>ID</th><th>Customer</th><th>Items</th>
+              <th class="sortable" data-sort="total">Total <span class="sort-icon">↕</span></th>
+              <th class="sortable" data-sort="createdAt">Date <span class="sort-icon">↕</span></th>
+              <th>Status</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="orders-table-body">
+              <tr><td colspan="7" style="padding:2rem;"><div class="adm-skeleton" style="height:200px;border-radius:8px;"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="adm-pagination" id="order-pagination"></div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════ -->
+    <!-- ANALYTICS SECTION                                    -->
+    <!-- ════════════════════════════════════════════════════ -->
+    <section id="section-analytics" class="adm-section" aria-label="Analytics">
+      <div class="adm-section-hd">
+        <h2 class="adm-section-title">Analytics</h2>
+      </div>
+
+      <div class="adm-stats-grid" id="analytics-stats">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="adm-charts-grid">
+        <div class="adm-card">
+          <div class="adm-card-header"><span class="adm-card-title">Top Products by Revenue</span></div>
+          <div class="adm-card-body">
+            <div id="top-products-chart" class="adm-bar-chart"></div>
+          </div>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-header"><span class="adm-card-title">Stock by Category</span></div>
+          <div class="adm-card-body">
+            <div class="adm-donut-wrap">
+              <div class="adm-donut" id="stock-donut">
+                <svg viewBox="0 0 100 100" width="140" height="140">
+                  <circle cx="50" cy="50" r="39" fill="none" stroke-width="22" stroke="#eeece6" />
+                  <circle id="stock-donut-arc" cx="50" cy="50" r="39" fill="none" stroke-width="22"
+                    stroke="var(--adm-sidebar-bg)" stroke-dasharray="0 245" stroke-dashoffset="0" />
+                </svg>
+                <div class="adm-donut-center">
+                  <span class="val" id="stock-donut-val">—</span>
+                  <span class="lbl">total</span>
+                </div>
+              </div>
+              <div class="adm-donut-legend" id="stock-legend"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="adm-card" style="margin-top:1.25rem;">
+        <div class="adm-card-header"><span class="adm-card-title">Revenue per Farmer</span></div>
+        <div class="adm-table-wrap">
+          <table class="adm-table" aria-label="Farmer revenue table">
+            <thead><tr>
+              <th>Farmer</th><th>Location</th><th>Products</th>
+              <th>Total Units Ordered</th><th>Total Revenue</th>
+            </tr></thead>
+            <tbody id="farmer-revenue-body">
+              <tr><td colspan="5"><div class="adm-skeleton" style="height:120px;border-radius:8px;margin:.5rem 0;"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════ -->
+    <!-- USERS SECTION                                        -->
+    <!-- ════════════════════════════════════════════════════ -->
+    <section id="section-users" class="adm-section" aria-label="Customers">
+      <div class="adm-section-hd">
+        <h2 class="adm-section-title">Customers</h2>
+      </div>
+      <div class="adm-card">
+        <div class="adm-table-wrap">
+          <table class="adm-table" aria-label="Customers table">
+            <thead><tr>
+              <th>Name</th><th>Email</th><th>Phone</th><th>City</th><th>Orders</th><th>Total Spent</th>
+            </tr></thead>
+            <tbody id="users-table-body">
+              <tr><td colspan="6"><div class="adm-skeleton" style="height:80px;border-radius:8px;margin:.5rem 0;"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main><!-- /adm-content -->
+</div><!-- /adm-main-wrap -->
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- PRODUCT MODAL                                            -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div class="adm-modal-backdrop" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+  <div class="adm-modal">
+    <div class="adm-modal-header">
+      <h2 class="adm-modal-title" id="product-modal-title">Add Product</h2>
+      <button class="adm-modal-close" id="product-modal-close" aria-label="Close modal">✕</button>
+    </div>
+    <div class="adm-modal-body">
+      <form id="product-form" novalidate>
+        <input type="hidden" id="product-id" />
+        <div class="adm-form-grid">
+          <div class="adm-form-group span-full">
+            <label class="adm-label" for="f-name">Product Name *</label>
+            <input class="adm-input" id="f-name" name="name" type="text" placeholder="e.g. Heirloom Tomatoes" required />
+          </div>
+          <div class="adm-form-group">
+            <label class="adm-label" for="f-category">Category *</label>
+            <select class="adm-input" id="f-category" name="category" required>
+              <option value="">Select category…</option>
+              <option value="vegetables">Vegetables</option>
+              <option value="fruits">Fruits</option>
+              <option value="grains">Grains &amp; Cereals</option>
+              <option value="dairy-and-honey">Dairy &amp; Honey</option>
+              <option value="herbs-and-spices">Herbs &amp; Spices</option>
+              <option value="eggs-and-poultry">Eggs &amp; Poultry</option>
+            </select>
+          </div>
+          <div class="adm-form-group">
+            <label class="adm-label" for="f-unit">Unit *</label>
+            <input class="adm-input" id="f-unit" name="unit" type="text" placeholder="e.g. kg, bunch, litre" required />
+          </div>
+          <div class="adm-form-group">
+            <label class="adm-label" for="f-price">Price ($) *</label>
+            <input class="adm-input" id="f-price" name="price" type="number" min="0.01" step="0.01" placeholder="0.00" required />
+          </div>
+          <div class="adm-form-group">
+            <label class="adm-label" for="f-stock">Stock *</label>
+            <input class="adm-input" id="f-stock" name="stock" type="number" min="0" step="1" placeholder="0" required />
+          </div>
+          <div class="adm-form-group">
+            <label class="adm-label" for="f-rating">Rating (0–5)</label>
+            <input class="adm-input" id="f-rating" name="rating" type="number" min="0" max="5" step="0.1" placeholder="4.5" />
+          </div>
+          <div class="adm-form-group">
+            <label class="adm-label" for="f-farmer">Farmer *</label>
+            <input class="adm-input" id="f-farmer" name="farmer" type="text" placeholder="Farm name" required />
+          </div>
+          <div class="adm-form-group">
+            <label class="adm-label" for="f-location">Location *</label>
+            <input class="adm-input" id="f-location" name="location" type="text" placeholder="e.g. Nakuru, Kenya" required />
+          </div>
+          <div class="adm-form-group">
+            <label class="adm-label" for="f-harvested">Harvest Date</label>
+            <input class="adm-input" id="f-harvested" name="harvested" type="date" />
+          </div>
+          <div class="adm-form-group span-full">
+            <label class="adm-label">Product Image</label>
+
+            <!-- Upload zone -->
+            <div class="img-upload-zone" id="img-upload-zone" role="button"
+                 tabindex="0" aria-label="Upload product image — click or drag a file here">
+              <!-- Preview (hidden until image chosen) -->
+              <div class="img-upload-preview" id="img-preview-wrap" style="display:none;">
+                <img id="img-preview" src="" alt="Product image preview" />
+                <button type="button" class="img-clear-btn" id="img-clear-btn"
+                  aria-label="Remove image">✕</button>
+              </div>
+
+              <!-- Placeholder (shown when no image) -->
+              <div class="img-upload-placeholder" id="img-upload-placeholder">
+                <span class="img-upload-icon" aria-hidden="true">🖼️</span>
+                <span class="img-upload-text">
+                  <strong>Click to upload</strong> or drag &amp; drop
+                </span>
+                <span class="img-upload-hint">PNG, JPG, WEBP · max 2 MB</span>
+              </div>
+
+              <!-- Hidden file input -->
+              <input type="file" id="f-image-file" accept="image/png,image/jpeg,image/webp,image/gif"
+                style="display:none;" aria-hidden="true" />
+            </div>
+
+            <!-- Hidden field that stores base64 or URL for the API payload -->
+            <input type="hidden" id="f-image" name="image" />
+
+            <!-- Fallback: paste a URL instead -->
+            <details class="img-url-fallback" id="img-url-fallback">
+              <summary>Or paste an image URL instead</summary>
+              <input class="adm-input" id="f-image-url" type="url"
+                placeholder="https://images.unsplash.com/…"
+                style="margin-top:.5rem;" />
+            </details>
+
+            <p class="img-upload-error adm-form-error" id="img-upload-error" style="display:none;margin-top:.35rem;"></p>
+          </div>
+          <div class="adm-form-group span-full">
+            <label class="adm-label" for="f-description">Description</label>
+            <textarea class="adm-input" id="f-description" name="description" rows="3" placeholder="Short product description…"></textarea>
+          </div>
+        </div>
+        <div id="product-form-error" class="adm-form-error" style="margin-top:.75rem;display:none;"></div>
+      </form>
+    </div>
+    <div class="adm-modal-footer">
+      <button class="adm-btn adm-btn-ghost" id="product-cancel-btn">Cancel</button>
+      <button class="adm-btn adm-btn-primary" id="product-save-btn">Save Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- ORDER STATUS MODAL                                       -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div class="adm-modal-backdrop" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+  <div class="adm-modal" style="max-width:480px;">
+    <div class="adm-modal-header">
+      <h2 class="adm-modal-title" id="order-modal-title">Update Order Status</h2>
+      <button class="adm-modal-close" id="order-modal-close" aria-label="Close modal">✕</button>
+    </div>
+    <div class="adm-modal-body">
+      <input type="hidden" id="order-modal-id" />
+      <div id="order-modal-summary" style="margin-bottom:1.25rem;"></div>
+      <div class="adm-form-group">
+        <label class="adm-label" for="order-status-select">Status</label>
+        <select class="adm-input" id="order-status-select">
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="delivered">Delivered</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+    </div>
+    <div class="adm-modal-footer">
+      <button class="adm-btn adm-btn-ghost" id="order-cancel-btn">Cancel</button>
+      <button class="adm-btn adm-btn-primary" id="order-save-btn">Update Status</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- CONFIRM DELETE DIALOG                                    -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div class="adm-modal-backdrop adm-confirm-dialog" id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+  <div class="adm-modal" style="max-width:400px;">
+    <div class="adm-modal-body" style="padding-top:2rem;">
+      <div class="adm-confirm-icon" id="confirm-icon">🗑️</div>
+      <h2 class="adm-modal-title" id="confirm-title" style="text-align:center;margin-bottom:.5rem;">Delete item?</h2>
+      <p class="adm-confirm-msg" id="confirm-msg">This action cannot be undone.</p>
+    </div>
+    <div class="adm-modal-footer" style="justify-content:center;">
+      <button class="adm-btn adm-btn-ghost" id="confirm-cancel">Cancel</button>
+      <button class="adm-btn adm-btn-danger" id="confirm-ok">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div id="adm-toast-container" aria-live="polite" aria-atomic="false"></div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  // Guard — must be admin to access this page
+  Auth.requireAdmin();
+  // Populate sidebar with admin name
+  document.addEventListener('DOMContentLoaded', () => {
+    const session = Auth.getSession();
+    if (session) {
+      const nameEl = document.querySelector('.adm-sidebar-footer .name');
+      const roleEl = document.querySelector('.adm-sidebar-footer .role');
+      if (nameEl) nameEl.textContent = session.name || 'Admin';
+      if (roleEl) roleEl.textContent  = session.email || 'Administrator';
+    }
+    document.getElementById('adm-logout-btn')?.addEventListener('click', () => {
+      Auth.logout('admin-login.html');
+    });
+  });
+</script>
+<script src="js/admin.js"></script>
+</body>
+</html>

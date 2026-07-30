@@ -1,0 +1,304 @@
+9<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — FarmMarket</title>
+  <meta name="description" content="Sign in or create a FarmMarket account to start shopping." />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+<div class="auth-page">
+
+  <!-- ── Left: brand panel ─────────────────────────────── -->
+  <div class="auth-brand-panel" aria-hidden="true">
+    <a href="index.html" class="auth-brand-logo">
+      <i class="fa-solid fa-seedling icon" aria-hidden="true"></i> FarmMarket
+    </a>
+
+    <div class="auth-brand-body">
+      <h1 class="auth-brand-title">
+        Farm fresh,<br/><em>straight to you.</em>
+      </h1>
+      <p class="auth-brand-sub">
+        Browse seasonal produce sourced directly from small-scale farmers across Kenya. No cold storage, no middlemen.
+      </p>
+      <div class="auth-brand-features">
+        <div class="auth-brand-feature"><span class="dot"></span>20+ fresh products every week</div>
+        <div class="auth-brand-feature"><span class="dot"></span>Direct from 8 farm partners</div>
+        <div class="auth-brand-feature"><span class="dot"></span>Order history &amp; favourites</div>
+        <div class="auth-brand-feature"><span class="dot"></span>Simulated checkout flow</div>
+      </div>
+    </div>
+
+    <div class="auth-brand-footer">© 2026 FarmMarket · JS-02 Project</div>
+  </div>
+
+  <!-- ── Right: form panel ─────────────────────────────── -->
+  <div class="auth-form-panel">
+    <div class="auth-box">
+
+      <!-- Tabs -->
+      <div class="auth-tabs" role="tablist" aria-label="Sign in or create account">
+        <button class="auth-tab active" id="tab-login" role="tab"
+          aria-selected="true" aria-controls="panel-login">Sign In</button>
+        <button class="auth-tab" id="tab-register" role="tab"
+          aria-selected="false" aria-controls="panel-register">Create Account</button>
+      </div>
+
+      <!-- ── Login panel ─────────────────────────────── -->
+      <div class="auth-panel active" id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+
+        <div>
+          <h2 class="auth-heading">Welcome back</h2>
+          <p class="auth-subheading">Sign in to your FarmMarket account.</p>
+        </div>
+
+        <!-- Error banner -->
+        <div class="auth-alert auth-alert-error" id="login-error" style="display:none;" role="alert">
+          <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span id="login-error-msg"></span>
+        </div>
+
+        <form id="login-form" novalidate>
+          <div class="auth-form-group">
+            <label class="auth-label" for="login-email">Email address</label>
+            <div class="auth-input-wrap">
+              <input class="auth-input" id="login-email" type="email"
+                placeholder="you@example.com" autocomplete="email" required />
+            </div>
+          </div>
+
+          <div class="auth-form-group" style="margin-top:.9rem;">
+            <label class="auth-label" for="login-password">Password</label>
+            <div class="auth-input-wrap">
+              <input class="auth-input" id="login-password" type="password"
+                placeholder="••••••••" autocomplete="current-password" required />
+              <button type="button" class="auth-eye" id="login-eye" aria-label="Toggle password visibility">
+                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="auth-btn" id="login-btn" style="margin-top:1.25rem;">
+            Sign In
+          </button>
+        </form>
+
+        <div class="auth-divider">or</div>
+
+        <!-- Demo credentials -->
+        <div class="auth-demo">
+          <strong>Demo account</strong><br/>
+          Email: <strong>opeyemimosuro8@gmail.com</strong><br/>
+          Password: <strong>buyer123</strong>
+        </div>
+
+        <p class="auth-footer-link">
+          Don't have an account?
+          <a href="#" id="goto-register">Create one →</a>
+          <a href="admin-login.html">login as admin</a>
+        </p>
+      </div>
+
+      <!-- ── Register panel ──────────────────────────── -->
+      <div class="auth-panel" id="panel-register" role="tabpanel" aria-labelledby="tab-register">
+
+        <div>
+          <h2 class="auth-heading">Create account</h2>
+          <p class="auth-subheading">Join FarmMarket — it takes under a minute.</p>
+        </div>
+
+        <!-- Error banner -->
+        <div class="auth-alert auth-alert-error" id="reg-error" style="display:none;" role="alert">
+          <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span id="reg-error-msg"></span>
+        </div>
+
+        <form id="register-form" novalidate>
+          <div class="auth-form-group">
+            <label class="auth-label" for="reg-name">Full Name</label>
+            <div class="auth-input-wrap">
+              <input class="auth-input" id="reg-name" type="text"
+                placeholder="Your full name" autocomplete="name" required />
+            </div>
+          </div>
+
+          <div class="auth-form-group" style="margin-top:.9rem;">
+            <label class="auth-label" for="reg-email">Email address</label>
+            <div class="auth-input-wrap">
+              <input class="auth-input" id="reg-email" type="email"
+                placeholder="you@example.com" autocomplete="email" required />
+            </div>
+          </div>
+
+          <div class="auth-form-group" style="margin-top:.9rem;">
+            <label class="auth-label" for="reg-phone">Phone <span style="font-weight:400;color:var(--auth-muted)">(optional)</span></label>
+            <div class="auth-input-wrap">
+              <input class="auth-input" id="reg-phone" type="tel"
+                placeholder="+254 700 000 000" autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="auth-form-group" style="margin-top:.9rem;">
+            <label class="auth-label" for="reg-password">Password</label>
+            <div class="auth-input-wrap">
+              <input class="auth-input" id="reg-password" type="password"
+                placeholder="At least 6 characters" autocomplete="new-password" required />
+              <button type="button" class="auth-eye" id="reg-eye" aria-label="Toggle password visibility">
+                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-form-group" style="margin-top:.9rem;">
+            <label class="auth-label" for="reg-confirm">Confirm Password</label>
+            <div class="auth-input-wrap">
+              <input class="auth-input" id="reg-confirm" type="password"
+                placeholder="Repeat password" autocomplete="new-password" required />
+            </div>
+          </div>
+
+          <button type="submit" class="auth-btn" id="register-btn" style="margin-top:1.25rem;">
+            Create Account
+          </button>
+        </form>
+
+        <p class="auth-footer-link">
+          Already have an account?
+          <a href="#" id="goto-login">Sign in →</a>
+          <a href="admin-login.html">login as admin</a>
+        </p>
+      </div>
+
+    </div><!-- /auth-box -->
+  </div><!-- /auth-form-panel -->
+
+</div><!-- /auth-page -->
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script>
+'use strict';
+
+// ── Redirect if already logged in ──────────────────────────
+(function () {
+  const session = Auth.getSession();
+  if (session?.role === 'buyer') {
+    const params = new URLSearchParams(window.location.search);
+    window.location.href = params.get('next') || 'index.html';
+  }
+  if (session?.role === 'admin') {
+    window.location.href = 'admin.html';
+  }
+})();
+
+// ── Tab switching ──────────────────────────────────────────
+function switchTab(target) {
+  document.querySelectorAll('.auth-tab').forEach(t => {
+    t.classList.toggle('active', t.id === `tab-${target}`);
+    t.setAttribute('aria-selected', t.id === `tab-${target}`);
+  });
+  document.querySelectorAll('.auth-panel').forEach(p => {
+    p.classList.toggle('active', p.id === `panel-${target}`);
+  });
+}
+
+document.getElementById('tab-login').addEventListener('click',    () => switchTab('login'));
+document.getElementById('tab-register').addEventListener('click', () => switchTab('register'));
+document.getElementById('goto-register').addEventListener('click', e => { e.preventDefault(); switchTab('register'); });
+document.getElementById('goto-login').addEventListener('click',    e => { e.preventDefault(); switchTab('login'); });
+
+// ── Password eye toggles ───────────────────────────────────
+function wireEye(eyeId, inputId) {
+  document.getElementById(eyeId).addEventListener('click', () => {
+    const inp = document.getElementById(inputId);
+    const btn = document.getElementById(eyeId);
+    const showing = inp.type === 'password';
+    inp.type = showing ? 'text' : 'password';
+    btn.innerHTML = showing
+      ? '<i class="fa-regular fa-eye-slash" aria-hidden="true"></i>'
+      : '<i class="fa-regular fa-eye" aria-hidden="true"></i>';
+  });
+}
+wireEye('login-eye', 'login-password');
+wireEye('reg-eye',   'reg-password');
+
+// ── Login form ─────────────────────────────────────────────
+document.getElementById('login-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const errEl  = document.getElementById('login-error');
+  const errMsg = document.getElementById('login-error-msg');
+  const btn    = document.getElementById('login-btn');
+  errEl.style.display = 'none';
+
+  const email    = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+
+  if (!email || !password) {
+    errMsg.textContent = 'Please enter your email and password.';
+    errEl.style.display = 'flex'; return;
+  }
+
+  btn.disabled = true; btn.textContent = 'Signing in…';
+
+  const result = await Auth.loginBuyer(email, password);
+
+  if (result.ok) {
+    const params = new URLSearchParams(window.location.search);
+    window.location.href = params.get('next') || 'index.html';
+  } else {
+    errMsg.textContent = result.message;
+    errEl.style.display = 'flex';
+    btn.disabled = false; btn.textContent = 'Sign In';
+  }
+});
+
+// ── Register form ──────────────────────────────────────────
+document.getElementById('register-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const errEl  = document.getElementById('reg-error');
+  const errMsg = document.getElementById('reg-error-msg');
+  const btn    = document.getElementById('register-btn');
+  errEl.style.display = 'none';
+
+  const name     = document.getElementById('reg-name').value.trim();
+  const email    = document.getElementById('reg-email').value.trim();
+  const phone    = document.getElementById('reg-phone').value.trim();
+  const password = document.getElementById('reg-password').value;
+  const confirm  = document.getElementById('reg-confirm').value;
+
+  if (!name || !email || !password) {
+    errMsg.textContent = 'Please fill in all required fields.';
+    errEl.style.display = 'flex'; return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    errMsg.textContent = 'Please enter a valid email address.';
+    errEl.style.display = 'flex'; return;
+  }
+  if (password.length < 6) {
+    errMsg.textContent = 'Password must be at least 6 characters.';
+    errEl.style.display = 'flex'; return;
+  }
+  if (password !== confirm) {
+    errMsg.textContent = 'Passwords do not match.';
+    errEl.style.display = 'flex'; return;
+  }
+
+  btn.disabled = true; btn.textContent = 'Creating account…';
+
+  const result = await Auth.register(name, email, password, phone);
+
+  if (result.ok) {
+    window.location.href = 'index.html';
+  } else {
+    errMsg.textContent = result.message;
+    errEl.style.display = 'flex';
+    btn.disabled = false; btn.textContent = 'Create Account';
+  }
+});
+
+// ── Pre-fill if ?email= is in URL (e.g. from logout) ───────
+const urlEmail = new URLSearchParams(window.location.search).get('email');
+if (urlEmail) document.getElementById('login-email').value = urlEmail;
+</script>
+</body>
+</html>

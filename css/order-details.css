@@ -1,0 +1,194 @@
+/* order-details.css — layout for order-details.html */
+
+.od-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: var(--space-8);
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-16);
+  align-items: start;
+}
+
+/* ── Main panel ───────────────────────────────────────── */
+.od-main { min-width: 0; }
+
+.od-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-6);
+  margin-bottom: var(--space-5);
+}
+
+.od-card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-3);
+  border-bottom: 2px dashed var(--color-border);
+}
+
+/* Order header row */
+.od-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+.od-id {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.od-date {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* Items table */
+.od-items-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.od-items-table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.od-items-table td {
+  padding: var(--space-3);
+  border-bottom: 1px dashed var(--color-border-light);
+  vertical-align: middle;
+}
+
+.od-items-table tr:last-child td { border-bottom: none; }
+
+.od-item-img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.od-item-name {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.od-item-unit {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.od-price-col {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-primary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Totals */
+.od-totals {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+}
+
+.od-total-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.od-total-line span:last-child {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.od-total-line.is-grand {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-text);
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--color-border);
+}
+
+.od-total-line.is-grand span:last-child {
+  color: var(--color-primary);
+}
+
+/* Address block */
+.od-address {
+  font-size: var(--text-sm);
+  line-height: 1.8;
+  color: var(--color-text);
+}
+
+/* ── Raw JSON sidebar ─────────────────────────────────── */
+.od-raw-col { position: sticky; top: calc(var(--nav-height) + var(--space-4)); }
+
+.od-raw-card {
+  background: #1a2e1f;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.od-raw-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.od-raw-header .btn {
+  color: rgba(245,240,232,0.7);
+  border-color: rgba(245,240,232,0.2);
+}
+.od-raw-header .btn:hover {
+  background: rgba(255,255,255,0.08);
+  color: var(--color-header-text);
+}
+
+.od-raw-pre {
+  margin: 0;
+  padding: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: rgba(245, 240, 232, 0.85);
+  overflow-x: auto;
+  max-height: 70vh;
+  overflow-y: auto;
+  white-space: pre;
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 900px) {
+  .od-layout { grid-template-columns: 1fr; }
+  .od-raw-col { position: static; }
+  .od-raw-pre { max-height: 40vh; }
+}
+
+@media (max-width: 640px) {
+  .od-items-table th:nth-child(3),
+  .od-items-table td:nth-child(3) { display: none; }
+}

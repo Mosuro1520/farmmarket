@@ -1,0 +1,14 @@
+{
+  "name": "farm-produce-market",
+  "version": "1.0.0",
+  "description": "Farm produce marketplace — JS-02 curriculum project",
+  "scripts": {
+    "api": "json-server --watch data/db.json --port 3001",
+    "serve": "npx serve . --listen 5500 --no-clipboard",
+    "start": "npm run api"
+  },
+  "devDependencies": {
+    "json-server": "^0.17.4",
+    "serve": "^14.2.3"
+  }
+}

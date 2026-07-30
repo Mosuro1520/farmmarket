@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FarmMarket — Fresh Produce Direct from the Farm</title>
+    <meta
+      name="description"
+      content="Browse and buy fresh farm produce sourced directly from small-scale farmers. No middlemen, seasonal food, fair prices."
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/home.css" />
+  </head>
+  <body>
+    <!-- Header injected by components.js -->
+
+    <main>
+      <!-- ── Hero ──────────────────────────────────────────── -->
+      <section class="hero" aria-label="Hero banner">
+        <div class="container">
+          <div class="hero__content">
+            <p class="hero__eyebrow">
+              <span class="stamp stamp-gold stamp-rotate"
+                >Harvested this week</span
+              >
+            </p>
+            <h1 class="hero__title">
+              Farm fresh,<br />
+              <em>straight to you.</em>
+            </h1>
+            <p class="hero__sub">
+              Browse seasonal produce from small-scale farmers across Kenya. No
+              cold storage, no middlemen — just honest food at fair prices.
+            </p>
+            <div class="hero__actions">
+              <a href="products.html" class="btn btn-primary btn-lg"
+                >Shop Now</a
+              >
+              <a href="categories.html" class="btn btn-ghost btn-lg"
+                >Browse Categories</a
+              >
+            </div>
+          </div>
+          <div class="hero__visual" aria-hidden="true">
+            <div class="hero__img-stack">
+              <img
+                src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80"
+                alt="Fresh farm vegetables"
+                class="hero__img hero__img--main"
+              />
+              <div class="hero__img-badge">
+                <span class="stamp stamp-green stamp-rotate-r"><i class="fa-solid fa-leaf" aria-hidden="true"></i> 100% Natural</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Stats strip ─────────────────────────────────── -->
+      <section class="stats-strip" aria-label="Key stats">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-num">20+</span>
+              <span class="stat-label">Fresh Products</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-num">6</span>
+              <span class="stat-label">Categories</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-num">8</span>
+              <span class="stat-label">Farm Partners</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-num">5</span>
+              <span class="stat-label">Regions</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Chalkboard Harvest Board ─────────────────────── -->
+      <section class="harvest-board" aria-label="Today's harvest board">
+        <div class="container">
+          <div class="harvest-board__inner">
+            <div class="harvest-board__header">
+              <span class="harvest-board__chalk-title"
+                >Today's Harvest Board</span
+              >
+              <span class="stamp stamp-gold stamp-rotate">July 23</span>
+            </div>
+            <div class="harvest-board__items" id="harvest-items">
+              <!-- Filled by JS -->
+              <div
+                class="harvest-item skeleton"
+                style="height: 48px; border-radius: 8px"
+              ></div>
+              <div
+                class="harvest-item skeleton"
+                style="height: 48px; border-radius: 8px"
+              ></div>
+              <div
+                class="harvest-item skeleton"
+                style="height: 48px; border-radius: 8px"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Category pills ──────────────────────────────── -->
+      <section
+        class="home-categories section-pad"
+        aria-label="Browse by category"
+      >
+        <div class="container">
+          <div class="section-hd">
+            <h2 class="section-title">Shop by Category</h2>
+            <a href="categories.html" class="btn btn-ghost btn-sm"
+              >View all →</a
+            >
+          </div>
+          <div class="category-pills" id="category-pills">
+            <!-- Filled by JS -->
+            <div
+              class="category-pill skeleton"
+              style="height: 56px; width: 140px; border-radius: 40px"
+            ></div>
+            <div
+              class="category-pill skeleton"
+              style="height: 56px; width: 140px; border-radius: 40px"
+            ></div>
+            <div
+              class="category-pill skeleton"
+              style="height: 56px; width: 140px; border-radius: 40px"
+            ></div>
+            <div
+              class="category-pill skeleton"
+              style="height: 56px; width: 140px; border-radius: 40px"
+            ></div>
+            <div
+              class="category-pill skeleton"
+              style="height: 56px; width: 140px; border-radius: 40px"
+            ></div>
+            <div
+              class="category-pill skeleton"
+              style="height: 56px; width: 140px; border-radius: 40px"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Featured Products ───────────────────────────── -->
+      <section
+        class="featured-products section-pad"
+        aria-label="Featured products"
+      >
+        <div class="container">
+          <div class="section-hd">
+            <h2 class="section-title">Fresh Picks</h2>
+            <a href="products.html" class="btn btn-ghost btn-sm"
+              >See all products →</a
+            >
+          </div>
+          <div class="product-grid" id="featured-grid">
+            <!-- Filled by JS -->
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Farmer banner ───────────────────────────────── -->
+      <section class="farmer-banner" aria-label="About our farmers">
+        <div class="container">
+          <div class="farmer-banner__content">
+            <span
+              class="stamp stamp-gold stamp-rotate"
+              style="font-size: 0.65rem"
+              >Our Partners</span
+            >
+            <h2>Food with a face behind it.</h2>
+            <p>
+              Every listing tells you exactly who grew it and where. When you
+              buy through FarmMarket, you're paying the farmer directly — no
+              auction floor, no distributor markup.
+            </p>
+            <a href="products.html" class="btn btn-primary">Start Shopping</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer injected by components.js -->
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/home.js"></script>
+  </body>
+</html>

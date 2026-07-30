@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — FarmMarket</title>
+  <meta name="description" content="Enter your delivery details and place your order." />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/checkout.css" />
+</head>
+<body>
+
+  <main>
+    <div class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">›</span>
+          <a href="cart.html">Cart</a>
+          <span aria-hidden="true">›</span>
+          <span aria-current="page">Checkout</span>
+        </nav>
+        <h1 style="margin-top:var(--space-3);">Checkout</h1>
+        <p>Almost there — confirm your details and place the order.</p>
+      </div>
+    </div>
+
+    <div class="container checkout-layout">
+      <!-- ── Customer details form ──────────────────────── -->
+      <section class="checkout-form-col" aria-label="Customer details">
+        <h2 class="checkout-section-title">Delivery Details</h2>
+
+        <form id="checkout-form" novalidate>
+          <!-- Pre-filled from mock user, editable -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="co-name" class="form-label">Full Name <span aria-hidden="true">*</span></label>
+              <input id="co-name" name="name" type="text" class="form-control" placeholder="Your full name" required autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="co-email" class="form-label">Email <span aria-hidden="true">*</span></label>
+              <input id="co-email" name="email" type="email" class="form-control" placeholder="you@example.com" required autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="co-phone" class="form-label">Phone Number <span aria-hidden="true">*</span></label>
+            <input id="co-phone" name="phone" type="tel" class="form-control" placeholder="+254 700 000 000" required autocomplete="tel" />
+          </div>
+
+          <h2 class="checkout-section-title" style="margin-top:var(--space-8);">Delivery Address</h2>
+
+          <div class="form-group">
+            <label for="co-street" class="form-label">Street Address <span aria-hidden="true">*</span></label>
+            <input id="co-street" name="street" type="text" class="form-control" placeholder="14 Oleander Close" required autocomplete="street-address" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="co-city" class="form-label">City <span aria-hidden="true">*</span></label>
+              <input id="co-city" name="city" type="text" class="form-control" placeholder="Nairobi" required autocomplete="address-level2" />
+            </div>
+            <div class="form-group">
+              <label for="co-county" class="form-label">County</label>
+              <input id="co-county" name="county" type="text" class="form-control" placeholder="Nairobi" autocomplete="address-level1" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="co-postal" class="form-label">Postal Code</label>
+            <input id="co-postal" name="postalCode" type="text" class="form-control" placeholder="00100" autocomplete="postal-code" />
+          </div>
+
+          <div class="form-group" style="margin-top:var(--space-4);">
+            <label for="co-notes" class="form-label">Order Notes <span class="text-muted">(optional)</span></label>
+            <textarea id="co-notes" name="notes" class="form-control" rows="3" placeholder="Any special instructions for delivery…"></textarea>
+          </div>
+
+          <!-- Error banner -->
+          <div id="checkout-error" class="alert alert-error" style="display:none;" role="alert">
+            <span>⚠️</span>
+            <span id="checkout-error-msg"></span>
+          </div>
+
+          <button type="submit" id="place-order-btn" class="btn btn-primary btn-lg btn-full" style="margin-top:var(--space-6);">
+            Place Order →
+          </button>
+
+          <p class="checkout-disclaimer">
+            <span class="stamp stamp-green" style="font-size:0.6rem;">Simulation</span>
+            No real payment is taken. This POSTs to the mock JSON server.
+          </p>
+        </form>
+      </section>
+
+      <!-- ── Order summary sidebar ──────────────────────── -->
+      <aside class="checkout-summary-col" aria-label="Order summary">
+        <div class="checkout-summary-card">
+          <h2 class="checkout-summary-title">Your Order</h2>
+          <div id="checkout-items" class="checkout-items-list">
+            <!-- Injected by JS -->
+          </div>
+          <hr class="receipt-rule" />
+          <dl class="checkout-totals" id="checkout-totals">
+            <!-- Injected by JS -->
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/checkout.js"></script>
+  <script>Auth.requireBuyer();</script>
+</body>
+</html>

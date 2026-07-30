@@ -1,0 +1,405 @@
+{
+  "products": [
+    {
+      "id": "p01",
+      "name": "Heirloom Tomatoes",
+      "category": "vegetables",
+      "price": 4.5,
+      "unit": "lb",
+      "farmer": "Sunrise Valley Farm",
+      "location": "Nakuru, Kenya",
+      "image": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=600&q=80",
+      "description": "Vine-ripened heirloom tomatoes bursting with old-world flavour. Grown without synthetic pesticides on rich red volcanic soil. Perfect for sauces, salads, or eating straight off the vine.",
+      "stock": 40,
+      "rating": 4.8,
+      "harvested": "2026-07-20"
+    },
+    {
+      "id": "p02",
+      "name": "Fresh Spinach",
+      "category": "vegetables",
+      "price": 2.2,
+      "unit": "bunch",
+      "farmer": "Green Canopy Co-op",
+      "location": "Kiambu, Kenya",
+      "image": "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=600&q=80",
+      "description": "Crisp, dark-leaf spinach harvested in the cool morning hours. Rich in iron and folate. Great for stir-fries, smoothies, or wilted with garlic.",
+      "stock": 60,
+      "rating": 4.6,
+      "harvested": "2026-07-22"
+    },
+    {
+      "id": "p03",
+      "name": "Sweet Maize (Corn)",
+      "category": "grains",
+      "price": 1,
+      "unit": "ear",
+      "farmer": "Rift Valley Growers",
+      "location": "Eldoret, Kenya",
+      "image": "https://images.unsplash.com/photo-1601593346740-925612772716?w=600&q=80",
+      "description": "Sun-kissed sweet maize with plump, juicy kernels. Harvested at peak sugar content. Best grilled or boiled and eaten the same day for maximum sweetness.",
+      "stock": 120,
+      "rating": 4.9,
+      "harvested": "2026-07-21"
+    },
+    {
+      "id": "p04",
+      "name": "Mango (Apple Variety)",
+      "category": "fruits",
+      "price": 3.8,
+      "unit": "kg",
+      "farmer": "Coastal Sun Orchards",
+      "location": "Kilifi, Kenya",
+      "image": "https://images.unsplash.com/photo-1519096845289-95806ee03a1a?w=600&q=80",
+      "description": "Sweet, fibreless apple mangoes with a rich golden flesh. Tree-ripened for full flavour. Perfect for eating fresh, blending into juice, or making chutney.",
+      "stock": 80,
+      "rating": 4.9,
+      "harvested": "2026-07-18"
+    },
+    {
+      "id": "p05",
+      "name": "Raw Honey",
+      "category": "dairy-and-honey",
+      "price": 12,
+      "unit": "500g jar",
+      "farmer": "Beehive Homestead",
+      "location": "Meru, Kenya",
+      "image": "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600&q=80",
+      "description": "Unfiltered, cold-extracted raw honey from free-range bees foraging on Mt Kenya wildflowers. Thick, aromatic and loaded with natural enzymes and pollen.",
+      "stock": 25,
+      "rating": 5,
+      "harvested": "2026-06-30"
+    },
+    {
+      "id": "p06",
+      "name": "Fingerling Potatoes",
+      "category": "vegetables",
+      "price": 3,
+      "unit": "kg",
+      "farmer": "Nyandarua Highlands Farm",
+      "location": "Nyandarua, Kenya",
+      "image": "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=600&q=80",
+      "description": "Waxy, buttery fingerling potatoes grown at high altitude for dense, nutty flavour. Roast them whole with rosemary, or toss in a warm salad. Earthy goodness.",
+      "stock": 50,
+      "rating": 4.7,
+      "harvested": "2026-07-15"
+    },
+    {
+      "id": "p07",
+      "name": "Passion Fruit",
+      "category": "fruits",
+      "price": 5.5,
+      "unit": "dozen",
+      "farmer": "Sunrise Valley Farm",
+      "location": "Nakuru, Kenya",
+      "image": "https://images.unsplash.com/photo-1604495772376-9657f0035fd7?w=600&q=80",
+      "description": "Wrinkled, heavy passion fruits — the wrinkle means they're at peak ripeness. Intensely aromatic and tart-sweet juice inside. Squeeze over yoghurt, blend into cocktails, or eat raw.",
+      "stock": 35,
+      "rating": 4.8,
+      "harvested": "2026-07-19"
+    },
+    {
+      "id": "p08",
+      "name": "Kale (Sukuma Wiki)",
+      "category": "vegetables",
+      "price": 1.5,
+      "unit": "bunch",
+      "farmer": "Green Canopy Co-op",
+      "location": "Kiambu, Kenya",
+      "image": "https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=600&q=80",
+      "description": "Broad-leaf sukuma wiki, the backbone of Kenyan cooking. Harvested young for tenderness. Stew with onion and tomato, or shred into a chakula salad.",
+      "stock": 90,
+      "rating": 4.5,
+      "harvested": "2026-07-22"
+    },
+    {
+      "id": "p09",
+      "name": "Fresh Milk",
+      "category": "dairy-and-honey",
+      "price": 1.8,
+      "unit": "litre",
+      "farmer": "Happy Hooves Dairy",
+      "location": "Limuru, Kenya",
+      "image": "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600&q=80",
+      "description": "Whole, unhomogenised milk from pasture-fed Friesian cows. Collected morning and afternoon, chilled immediately. Rich cream line at the top. Order by 6 am for same-day delivery.",
+      "stock": 100,
+      "rating": 4.7,
+      "harvested": "2026-07-23"
+    },
+    {
+      "id": "p10",
+      "name": "Avocado (Hass)",
+      "category": "fruits",
+      "price": 6,
+      "unit": "kg",
+      "farmer": "Muranga Avocado Growers",
+      "location": "Murang'a, Kenya",
+      "image": "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=600&q=80",
+      "description": "Creamy, nutty Hass avocados with that characteristic pebbly skin and buttery flesh. Harvested firm and allowed to ripen slowly. Low on oil oxidation, high on taste.",
+      "stock": 45,
+      "rating": 4.9,
+      "harvested": "2026-07-17"
+    },
+    {
+      "id": "p11",
+      "name": "Dried Red Chillies",
+      "category": "herbs-and-spices",
+      "price": 3.5,
+      "unit": "100g",
+      "farmer": "Spice Trail Farm",
+      "location": "Mombasa, Kenya",
+      "image": "https://images.unsplash.com/photo-1583119022894-919a68a3d0e3?w=600&q=80",
+      "description": "Sun-dried bird's eye chillies with ferocious heat and a smoky depth. Crush into stews, grind into powder, or infuse in oil. Handle with care — these are genuinely hot.",
+      "stock": 30,
+      "rating": 4.6,
+      "harvested": "2026-07-10"
+    },
+    {
+      "id": "p12",
+      "name": "Brown Eggs (Free Range)",
+      "category": "eggs-and-poultry",
+      "price": 4,
+      "unit": "tray of 30",
+      "farmer": "Happy Hooves Dairy",
+      "location": "Limuru, Kenya",
+      "image": "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=600&q=80",
+      "description": "Eggs from hens that roam freely on open grassland, fed on grain and kitchen scraps. Deep orange yolks, firm whites. Laid daily — freshness guaranteed.",
+      "stock": 55,
+      "rating": 4.8,
+      "harvested": "2026-07-23"
+    },
+    {
+      "id": "p13",
+      "name": "Sweet Potatoes",
+      "category": "vegetables",
+      "price": 2.5,
+      "unit": "kg",
+      "farmer": "Rift Valley Growers",
+      "location": "Eldoret, Kenya",
+      "image": "https://images.unsplash.com/photo-1596097635121-14b63b7a0c19?w=600&q=80",
+      "description": "Orange-flesh sweet potatoes with a naturally sweet, dense flesh. High in beta-carotene. Roast, mash, or boil — they hold their shape beautifully and sweeten as they cool.",
+      "stock": 70,
+      "rating": 4.6,
+      "harvested": "2026-07-16"
+    },
+    {
+      "id": "p14",
+      "name": "Fresh Ginger Root",
+      "category": "herbs-and-spices",
+      "price": 2.8,
+      "unit": "250g",
+      "farmer": "Coastal Sun Orchards",
+      "location": "Kilifi, Kenya",
+      "image": "https://images.unsplash.com/photo-1615485500704-8e990f9900f7?w=600&q=80",
+      "description": "Young, fiery ginger root with thin skin and high moisture content. Snap off a piece and the aroma hits immediately. Brew into tea, grate into curries, or juice with lemon.",
+      "stock": 40,
+      "rating": 4.7,
+      "harvested": "2026-07-20"
+    },
+    {
+      "id": "p15",
+      "name": "Whole Wheat Flour",
+      "category": "grains",
+      "price": 5,
+      "unit": "2kg bag",
+      "farmer": "Nyandarua Highlands Farm",
+      "location": "Nyandarua, Kenya",
+      "image": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600&q=80",
+      "description": "Stone-milled whole wheat flour from heritage grain varieties. Retains the bran and germ for maximum nutrition and a nutty, complex flavour. Great for chapati, bread, and mandazi.",
+      "stock": 20,
+      "rating": 4.5,
+      "harvested": "2026-07-05"
+    },
+    {
+      "id": "p16",
+      "name": "Pineapple",
+      "category": "fruits",
+      "price": 2.5,
+      "unit": "each",
+      "farmer": "Coastal Sun Orchards",
+      "location": "Kilifi, Kenya",
+      "image": "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=600&q=80",
+      "description": "Ripe Smooth Cayenne pineapples, heavy with juice and fragrant at the crown. Slice and eat fresh, blend into juice, or grill for a caramelised dessert.",
+      "stock": 30,
+      "rating": 4.8,
+      "harvested": "2026-07-21"
+    },
+    {
+      "id": "p17",
+      "name": "Fresh Coriander",
+      "category": "herbs-and-spices",
+      "price": 0.8,
+      "unit": "bunch",
+      "farmer": "Green Canopy Co-op",
+      "location": "Kiambu, Kenya",
+      "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80",
+      "description": "Bright, pungent coriander (dhania) cut at the base for the longest shelf life. Roots, stems, and leaves all usable. Essential for kachumbari, nyama choma marinades, and curries.",
+      "stock": 80,
+      "rating": 4.4,
+      "harvested": "2026-07-23"
+    },
+    {
+      "id": "p18",
+      "name": "Goat Cheese (Soft)",
+      "category": "dairy-and-honey",
+      "price": 9.5,
+      "unit": "200g",
+      "farmer": "Beehive Homestead",
+      "location": "Meru, Kenya",
+      "image": "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=600&q=80",
+      "description": "Handmade soft chèvre from pastured Galla goats. Mild, slightly tangy and incredibly spreadable. Pair with honey (also from this farm), crackers, or crumble over roasted vegetables.",
+      "stock": 15,
+      "rating": 4.9,
+      "harvested": "2026-07-22"
+    },
+    {
+      "id": "p19",
+      "name": "Whole Chicken (Free Range)",
+      "category": "eggs-and-poultry",
+      "price": 14,
+      "unit": "each (~1.5kg)",
+      "farmer": "Rift Valley Growers",
+      "location": "Eldoret, Kenya",
+      "image": "https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=600&q=80",
+      "description": "Heritage-breed free-range chicken raised on open pasture. Firm, flavourful meat that rewards slow cooking — roast, braise, or make a slow-cooked kuku kienyeji stew.",
+      "stock": 12,
+      "rating": 4.8,
+      "harvested": "2026-07-22"
+    },
+    {
+      "id": "p20",
+      "name": "Watermelon",
+      "category": "fruits",
+      "price": 7,
+      "unit": "each (~5kg)",
+      "farmer": "Sunrise Valley Farm",
+      "location": "Nakuru, Kenya",
+      "image": "https://images.unsplash.com/photo-1563114773-84221bd62daa?w=600&q=80",
+      "description": "Field-grown watermelons, harvested when the underside turns golden and the tendril nearest the stem has dried. Crisp, sweet, and deeply hydrating. Best chilled for 2 hours before cutting.",
+      "stock": 18,
+      "rating": 4.7,
+      "harvested": "2026-07-19"
+    }
+  ],
+  "categories": [
+    {
+      "id": "vegetables",
+      "name": "Vegetables",
+      "icon": "🥦"
+    },
+    {
+      "id": "fruits",
+      "name": "Fruits",
+      "icon": "🍎"
+    },
+    {
+      "id": "grains",
+      "name": "Grains & Cereals",
+      "icon": "🌾"
+    },
+    {
+      "id": "dairy-and-honey",
+      "name": "Dairy & Honey",
+      "icon": "🍯"
+    },
+    {
+      "id": "herbs-and-spices",
+      "name": "Herbs & Spices",
+      "icon": "🌿"
+    },
+    {
+      "id": "eggs-and-poultry",
+      "name": "Eggs & Poultry",
+      "icon": "🥚"
+    }
+  ],
+  "users": [
+    {
+      "id": "u01",
+      "name": "Amara Osei",
+      "email": "amara.osei@example.com",
+      "phone": "+254 712 345 678",
+      "address": {
+        "street": "14 Oleander Close",
+        "city": "Nairobi",
+        "county": "Nairobi",
+        "postalCode": "00100"
+      }
+    }
+  ],
+  "orders": [
+    {
+      "customerId": "u01",
+      "customer": {
+        "name": "Amara Osei",
+        "email": "amara.osei@example.com",
+        "phone": "+254 712 345 678"
+      },
+      "address": {
+        "street": "14 Oleander Close",
+        "city": "Nairobi",
+        "county": "Nairobi",
+        "postalCode": "00100"
+      },
+      "notes": "",
+      "items": [
+        {
+          "productId": "p01",
+          "name": "Heirloom Tomatoes",
+          "price": 4.5,
+          "unit": "lb",
+          "qty": 1,
+          "lineTotal": 4.5
+        },
+        {
+          "productId": "p06",
+          "name": "Fingerling Potatoes",
+          "price": 3,
+          "unit": "kg",
+          "qty": 1,
+          "lineTotal": 3
+        },
+        {
+          "productId": "p02",
+          "name": "Fresh Spinach",
+          "price": 2.2,
+          "unit": "bunch",
+          "qty": 1,
+          "lineTotal": 2.2
+        },
+        {
+          "productId": "p09",
+          "name": "Fresh Milk",
+          "price": 1.8,
+          "unit": "litre",
+          "qty": 12,
+          "lineTotal": 21.6
+        },
+        {
+          "productId": "p10",
+          "name": "Avocado (Hass)",
+          "price": 6,
+          "unit": "kg",
+          "qty": 1,
+          "lineTotal": 6
+        },
+        {
+          "productId": "p18",
+          "name": "Goat Cheese (Soft)",
+          "price": 9.5,
+          "unit": "200g",
+          "qty": 1,
+          "lineTotal": 9.5
+        }
+      ],
+      "subtotal": 46.8,
+      "deliveryFee": 2.5,
+      "total": 49.3,
+      "status": "pending",
+      "createdAt": "2026-07-23T13:07:27.417Z",
+      "id": 1
+    }
+  ],
+  "favorites": [],
+  "cart": []
+}
